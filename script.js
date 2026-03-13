@@ -3,6 +3,7 @@
   const progressBar = document.querySelector("#scroll-progress-bar");
   const backToTopBtn = document.querySelector("#back-to-top");
   const nav = document.querySelector(".main-nav");
+  const currentSectionLabel = document.querySelector("#current-section-label");
   const sections = links
     .map((link) => {
       const target = link.getAttribute("href");
@@ -15,7 +16,12 @@
   const activate = (id) => {
     links.forEach((link) => link.classList.remove("active"));
     const current = linkMap.get(`#${id}`);
-    if (current) current.classList.add("active");
+    if (current) {
+      current.classList.add("active");
+      if (currentSectionLabel) {
+        currentSectionLabel.textContent = current.textContent.trim();
+      }
+    }
   };
 
   const updateActiveByScroll = () => {
